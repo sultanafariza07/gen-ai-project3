@@ -1,0 +1,705 @@
+{
+ "cells": [
+  {
+   "cell_type": "code",
+   "execution_count": 3,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "import pandas as pd\n",
+    "import numpy as np\n",
+    "emails = pd.read_csv('C://Users//USER//Downloads//emails.csv ')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 4,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>text</th>\n",
+       "      <th>spam</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>Subject: naturally irresistible your corporate...</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>Subject: the stock trading gunslinger  fanny i...</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>Subject: unbelievable new homes made easy  im ...</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>Subject: 4 color printing special  request add...</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>Subject: do not have money , get software cds ...</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>...</th>\n",
+       "      <td>...</td>\n",
+       "      <td>...</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5723</th>\n",
+       "      <td>Subject: re : research and development charges...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5724</th>\n",
+       "      <td>Subject: re : receipts from visit  jim ,  than...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5725</th>\n",
+       "      <td>Subject: re : enron case study update  wow ! a...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5726</th>\n",
+       "      <td>Subject: re : interest  david ,  please , call...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5727</th>\n",
+       "      <td>Subject: news : aurora 5 . 2 update  aurora ve...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "<p>5728 rows × 2 columns</p>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "                                                   text  spam\n",
+       "0     Subject: naturally irresistible your corporate...     1\n",
+       "1     Subject: the stock trading gunslinger  fanny i...     1\n",
+       "2     Subject: unbelievable new homes made easy  im ...     1\n",
+       "3     Subject: 4 color printing special  request add...     1\n",
+       "4     Subject: do not have money , get software cds ...     1\n",
+       "...                                                 ...   ...\n",
+       "5723  Subject: re : research and development charges...     0\n",
+       "5724  Subject: re : receipts from visit  jim ,  than...     0\n",
+       "5725  Subject: re : enron case study update  wow ! a...     0\n",
+       "5726  Subject: re : interest  david ,  please , call...     0\n",
+       "5727  Subject: news : aurora 5 . 2 update  aurora ve...     0\n",
+       "\n",
+       "[5728 rows x 2 columns]"
+      ]
+     },
+     "execution_count": 4,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "emails"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 5,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>text</th>\n",
+       "      <th>spam</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>1368</th>\n",
+       "      <td>Subject: hello guys ,  i ' m \" bugging you \" f...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1369</th>\n",
+       "      <td>Subject: sacramento weather station  fyi  - - ...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1370</th>\n",
+       "      <td>Subject: from the enron india newsdesk - jan 1...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1371</th>\n",
+       "      <td>Subject: re : powerisk 2001 - your invitation ...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1372</th>\n",
+       "      <td>Subject: re : resco database and customer capt...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>...</th>\n",
+       "      <td>...</td>\n",
+       "      <td>...</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5723</th>\n",
+       "      <td>Subject: re : research and development charges...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5724</th>\n",
+       "      <td>Subject: re : receipts from visit  jim ,  than...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5725</th>\n",
+       "      <td>Subject: re : enron case study update  wow ! a...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5726</th>\n",
+       "      <td>Subject: re : interest  david ,  please , call...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5727</th>\n",
+       "      <td>Subject: news : aurora 5 . 2 update  aurora ve...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "<p>4360 rows × 2 columns</p>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "                                                   text  spam\n",
+       "1368  Subject: hello guys ,  i ' m \" bugging you \" f...     0\n",
+       "1369  Subject: sacramento weather station  fyi  - - ...     0\n",
+       "1370  Subject: from the enron india newsdesk - jan 1...     0\n",
+       "1371  Subject: re : powerisk 2001 - your invitation ...     0\n",
+       "1372  Subject: re : resco database and customer capt...     0\n",
+       "...                                                 ...   ...\n",
+       "5723  Subject: re : research and development charges...     0\n",
+       "5724  Subject: re : receipts from visit  jim ,  than...     0\n",
+       "5725  Subject: re : enron case study update  wow ! a...     0\n",
+       "5726  Subject: re : interest  david ,  please , call...     0\n",
+       "5727  Subject: news : aurora 5 . 2 update  aurora ve...     0\n",
+       "\n",
+       "[4360 rows x 2 columns]"
+      ]
+     },
+     "execution_count": 5,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "emails[emails.spam == 0]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 6,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "(5728, 2)"
+      ]
+     },
+     "execution_count": 6,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "emails.shape"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 7,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "spam\n",
+       "0    76.117318\n",
+       "1    23.882682\n",
+       "Name: count, dtype: float64"
+      ]
+     },
+     "execution_count": 7,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "emails.spam.value_counts()/emails.shape[0]*100"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 8,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "spam\n",
+       "0    0.761173\n",
+       "1    0.238827\n",
+       "Name: proportion, dtype: float64"
+      ]
+     },
+     "execution_count": 8,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "emails.spam.value_counts(normalize=True)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 9,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "emails['text'] = emails['text'].apply(lambda x: x.replace('Subject:',''))\n",
+    "emails['text'] = emails['text'].apply(lambda x: x.replace('subject:',''))\n",
+    "emails['text'] = emails['text'].apply(lambda x: x.replace('Subject',''))\n",
+    "emails['text'] = emails['text'].apply(lambda x: x.replace('subject',''))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 12,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "def process_text(text):\n",
+    "    import re\n",
+    "    \n",
+    "    return re.sub(r'\\d',\"\",text)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 13,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "'This is so good  and here it is '"
+      ]
+     },
+     "execution_count": 13,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "process_text('This is so good 12345 and here it is 4949')"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 14,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "emails['text'] = emails['text'].apply(lambda x: process_text(x))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 15,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/html": [
+       "<div>\n",
+       "<style scoped>\n",
+       "    .dataframe tbody tr th:only-of-type {\n",
+       "        vertical-align: middle;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe tbody tr th {\n",
+       "        vertical-align: top;\n",
+       "    }\n",
+       "\n",
+       "    .dataframe thead th {\n",
+       "        text-align: right;\n",
+       "    }\n",
+       "</style>\n",
+       "<table border=\"1\" class=\"dataframe\">\n",
+       "  <thead>\n",
+       "    <tr style=\"text-align: right;\">\n",
+       "      <th></th>\n",
+       "      <th>text</th>\n",
+       "      <th>spam</th>\n",
+       "    </tr>\n",
+       "  </thead>\n",
+       "  <tbody>\n",
+       "    <tr>\n",
+       "      <th>0</th>\n",
+       "      <td>naturally irresistible your corporate identit...</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>1</th>\n",
+       "      <td>the stock trading gunslinger  fanny is merril...</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>2</th>\n",
+       "      <td>unbelievable new homes made easy  im wanting ...</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>3</th>\n",
+       "      <td>color printing special  request additional i...</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>4</th>\n",
+       "      <td>do not have money , get software cds from her...</td>\n",
+       "      <td>1</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>...</th>\n",
+       "      <td>...</td>\n",
+       "      <td>...</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5723</th>\n",
+       "      <td>re : research and development charges to gpg ...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5724</th>\n",
+       "      <td>re : receipts from visit  jim ,  thanks again...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5725</th>\n",
+       "      <td>re : enron case study update  wow ! all on th...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5726</th>\n",
+       "      <td>re : interest  david ,  please , call shirley...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "    <tr>\n",
+       "      <th>5727</th>\n",
+       "      <td>news : aurora  .  update  aurora version  .  ...</td>\n",
+       "      <td>0</td>\n",
+       "    </tr>\n",
+       "  </tbody>\n",
+       "</table>\n",
+       "<p>5728 rows × 2 columns</p>\n",
+       "</div>"
+      ],
+      "text/plain": [
+       "                                                   text  spam\n",
+       "0      naturally irresistible your corporate identit...     1\n",
+       "1      the stock trading gunslinger  fanny is merril...     1\n",
+       "2      unbelievable new homes made easy  im wanting ...     1\n",
+       "3       color printing special  request additional i...     1\n",
+       "4      do not have money , get software cds from her...     1\n",
+       "...                                                 ...   ...\n",
+       "5723   re : research and development charges to gpg ...     0\n",
+       "5724   re : receipts from visit  jim ,  thanks again...     0\n",
+       "5725   re : enron case study update  wow ! all on th...     0\n",
+       "5726   re : interest  david ,  please , call shirley...     0\n",
+       "5727   news : aurora  .  update  aurora version  .  ...     0\n",
+       "\n",
+       "[5728 rows x 2 columns]"
+      ]
+     },
+     "execution_count": 15,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "emails"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 16,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer\n",
+    "matrix = TfidfVectorizer(lowercase=True, \n",
+    "                         stop_words='english', \n",
+    "                         min_df = 0.2,\n",
+    "                         ngram_range=(1,2)\n",
+    "                         ,max_df=0.95\n",
+    "                        )\n",
+    "X = matrix.fit_transform(emails['text']).toarray()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 17,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "array([[0.        , 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 1.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.        , 0.        ],\n",
+       "       [0.        , 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.34239878, 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.93955472, 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.        , 0.        ],\n",
+       "       [0.        , 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 1.        , 0.        , 0.        ],\n",
+       "       [0.        , 0.3794312 , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.92521996, 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.        , 0.        ],\n",
+       "       [0.        , 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.        , 0.        ,\n",
+       "        0.        , 0.        , 0.        , 0.        , 0.        ]])"
+      ]
+     },
+     "execution_count": 17,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "X[0:5]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 18,
+   "metadata": {},
+   "outputs": [],
+   "source": [
+    "from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer\n",
+    "matrix = CountVectorizer(lowercase=True, \n",
+    "                         stop_words='english', \n",
+    "                         min_df = 0.2,\n",
+    "                         ngram_range=(1,2)\n",
+    "                         ,max_df=0.95\n",
+    "                        )\n",
+    "X = matrix.fit_transform(emails['text']).toarray()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 19,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "array([[0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n",
+       "       [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0],\n",
+       "       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],\n",
+       "       [0, 1, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],\n",
+       "       [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]])"
+      ]
+     },
+     "execution_count": 19,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "X[0:5]"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 20,
+   "metadata": {},
+   "outputs": [
+    {
+     "data": {
+      "text/plain": [
+       "array(['cc', 'com', 'ect', 'ect ect', 'enron', 'group', 'hou', 'hou ect',\n",
+       "       'information', 'kaminski', 'know', 'let', 'like', 'need', 'pm',\n",
+       "       'research', 'thanks', 'time', 'vince', 'vince kaminski'],\n",
+       "      dtype=object)"
+      ]
+     },
+     "execution_count": 20,
+     "metadata": {},
+     "output_type": "execute_result"
+    }
+   ],
+   "source": [
+    "matrix.get_feature_names_out()"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 21,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "0.9153577661431065\n",
+      "0.9153577661431065\n",
+      "              precision    recall  f1-score   support\n",
+      "\n",
+      "           0       0.98      0.91      0.94       852\n",
+      "           1       0.78      0.94      0.85       294\n",
+      "\n",
+      "    accuracy                           0.92      1146\n",
+      "   macro avg       0.88      0.92      0.90      1146\n",
+      "weighted avg       0.93      0.92      0.92      1146\n",
+      "\n",
+      "[[773  79]\n",
+      " [ 18 276]]\n"
+     ]
+    }
+   ],
+   "source": [
+    "from sklearn.model_selection import train_test_split\n",
+    "X_train, X_test, y_train, y_test = train_test_split(X, \n",
+    "                                                    emails['spam'], \n",
+    "                                                    train_size = 0.8, \n",
+    "                                                    random_state = 12345)\n",
+    "from sklearn.ensemble import RandomForestClassifier\n",
+    "rf=RandomForestClassifier(n_estimators=200)\n",
+    "rf.fit(X_train,y_train)\n",
+    "rf_predict=rf.predict(X_test)\n",
+    "from sklearn.metrics import accuracy_score,classification_report,confusion_matrix\n",
+    "print(np.mean(rf_predict==y_test))\n",
+    "print(accuracy_score(y_test,rf_predict))\n",
+    "print(classification_report(y_test,rf_predict))\n",
+    "print(confusion_matrix(y_test,rf_predict))"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": 23,
+   "metadata": {},
+   "outputs": [
+    {
+     "name": "stdout",
+     "output_type": "stream",
+     "text": [
+      "24\n"
+     ]
+    }
+   ],
+   "source": [
+    "print(24)"
+   ]
+  },
+  {
+   "cell_type": "code",
+   "execution_count": null,
+   "metadata": {},
+   "outputs": [],
+   "source": []
+  }
+ ],
+ "metadata": {
+  "kaggle": {
+   "accelerator": "none",
+   "dataSources": [
+    {
+     "datasetId": 5020060,
+     "sourceId": 8429870,
+     "sourceType": "datasetVersion"
+    }
+   ],
+   "dockerImageVersionId": 30698,
+   "isGpuEnabled": false,
+   "isInternetEnabled": true,
+   "language": "python",
+   "sourceType": "notebook"
+  },
+  "kernelspec": {
+   "display_name": "Python 3 (ipykernel)",
+   "language": "python",
+   "name": "python3"
+  },
+  "language_info": {
+   "codemirror_mode": {
+    "name": "ipython",
+    "version": 3
+   },
+   "file_extension": ".py",
+   "mimetype": "text/x-python",
+   "name": "python",
+   "nbconvert_exporter": "python",
+   "pygments_lexer": "ipython3",
+   "version": "3.13.9"
+  }
+ },
+ "nbformat": 4,
+ "nbformat_minor": 4
+}
